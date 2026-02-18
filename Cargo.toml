@@ -1,0 +1,30 @@
+[package]
+name = "solana-transfers"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Substreams core SDK
+substreams = "0.6"
+
+# Solana block types (protobuf bindings for Solana blocks)
+substreams-solana = "0.14"
+
+# Protobuf serialization
+prost = "0.13"
+prost-types = "0.13"
+
+# Base58 encoding (for Solana wallet addresses)
+bs58 = "0.5"
+
+[build-dependencies]
+# Generates Rust code from .proto files at build time
+prost-build = "0.13"
+
+[profile.release]
+lto = true
+opt-level = 's'
+strip = "debuginfo"

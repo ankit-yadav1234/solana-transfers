@@ -1,0 +1,27 @@
+specVersion: v0.1.0
+
+package:
+  name: solana_transfers
+  version: v0.1.0
+  url: https://github.com/your-username/solana-transfers
+  doc: Extracts SOL transfer instructions from Solana blocks
+
+protobuf:
+  files:
+    - transfer.proto
+  importPaths:
+    - ./proto
+
+binaries:
+  default:
+    type: wasm/rust-v1
+    file: ./target/wasm32-unknown-unknown/release/solana_transfers.wasm
+
+modules:
+  - name: map_transfers
+    kind: map
+    initialBlock: 385870151
+    inputs:
+      - source: sf.solana.type.v1.Block
+    output:
+      type: proto:solana.transfer.v1.Transfers

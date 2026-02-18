@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+// Package name must match what's in substreams.yaml output type
+package solana.transfer.v1;
+
+// A list of transfers found in one block
+message Transfers {
+    repeated Transfer transfers = 1;
+}
+
+// A single SOL transfer
+message Transfer {
+    string from   = 1;   // Sender wallet address (base58)
+    string to     = 2;   // Receiver wallet address (base58)
+    uint64 amount = 3;   // Amount in lamports (1 SOL = 1,000,000,000 lamports)
+}
